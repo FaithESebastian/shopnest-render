@@ -25,9 +25,6 @@ services:
     rootDir: shopnest-render/frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        value: https://shopnest-render.onrender.com/api
     routes:
       - type: rewrite
         source: /*

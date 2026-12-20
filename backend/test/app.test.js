@@ -57,7 +57,7 @@ test("root lists the available API endpoints", async () => {
   }
 });
 
-test("CORS allows local Vite and the deployed Netlify origin only", async () => {
+test("CORS allows local Vite and deployed storefront origins only", async () => {
   const server = app.listen(0);
   await once(server, "listening");
   const address = server.address();
@@ -66,6 +66,7 @@ test("CORS allows local Vite and the deployed Netlify origin only", async () => 
     for (const origin of [
       "http://localhost:5173",
       "https://shopnestcart.netlify.app",
+      "https://shopnest-render.vercel.app",
     ]) {
       const response = await fetch(`http://127.0.0.1:${address.port}/`, {
         headers: { Origin: origin },

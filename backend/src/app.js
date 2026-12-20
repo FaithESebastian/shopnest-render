@@ -13,6 +13,7 @@ const allowedOrigins = new Set([
   "http://127.0.0.1:5173",
   "https://shopnestcart.netlify.app",
   "https://shopnest-render.netlify.app",
+  "https://shopnest-render.vercel.app",
   ...(process.env.CLIENT_ORIGINS || "")
   .split(",")
   .map((origin) => origin.trim())
